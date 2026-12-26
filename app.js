@@ -10,8 +10,10 @@ const port = 3000;
 const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const Listing = require("./models/listing.js");
+const Review = require("./models/review.js");
 const path = require("path");
 const ejsMate = require("ejs-mate");
+const {listingschema,reviewschema} = require("./schema.js");
 
 async function main() {
     await mongoose.connect(process.env.MONGODB_URL);
@@ -50,6 +52,15 @@ app.use((req, res, next) => {
     next();
 });
 
+const validateReview = (req, res, next) => {
+    let { error } = reviewschema.validate(req.body);
+    if (error) {
+        let errMsg = error.details.map(el => el.message).join(",");
+        throw new ExpressError(400, errMsg);
+    }else {
+        next();
+    }
+};
 app.get("/",(req,res) =>{
     res.send("hi! i am root");
 })
@@ -78,8 +89,7 @@ app.get("/listings/new",async(req,res) =>{
 //show route to show a single listing
 app.get("/listings/:id", wrapAsync(async (req,res) =>{
     const {id}=req.params;
-    const listing = await Listing.findById(id);
-
+    const listing = await Listing.findById(id).populate("reviews");
     if (!listing) {
         throw new ExpressError(404, "Listing Not Found");
     }
@@ -122,6 +132,26 @@ app.delete("/listings/:id", wrapAsync(async (req, res) => {
     }
     req.flash("success", "Listing Deleted Successfully!");
     res.redirect("/listings");
+}));
+//reviews
+//review route to add a review to a listing post route
+app.post("/listings/:id/reviews", validateReview, wrapAsync(async (req, res) => {
+    let listing = await Listing.findById(req.params.id).populate("reviews");
+    let newReview = new Review(req.body.review);
+
+    listing.reviews.push(newReview);
+
+    await newReview.save();
+    await listing.save();
+
+    res.redirect(`/listings/${listing._id}`);
+}));
+//review route to delete a review from a listing
+app.delete("/listings/:id/reviews/:reviewId", wrapAsync(async (req, res) => {
+    let { id, reviewId } = req.params;
+    await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
+    await Review.findByIdAndDelete(reviewId);
+    res.redirect(`/listings/${id}`);
 }));
 // Custom Error Handling Middleware
 app.use((err, req, res, next) => {

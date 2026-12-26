@@ -113,3 +113,12 @@ body{
     gap: 1rem;
     margin-top: 20px;
 }
+.review-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #222;
+}
