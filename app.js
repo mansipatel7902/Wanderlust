@@ -25,6 +25,7 @@ const sessionOptions = {
     resave: false,
     saveUninitialized: false,
     cookie: {
+        expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
         httpOnly: true
     }
@@ -38,6 +39,7 @@ app.use((req, res, next) => {
     res.locals.error = req.flash("error");
     next();
 });
+
 app.use("/listings", listingRoutes);
 app.use("/listings/:id/reviews",reviewRoutes);
 

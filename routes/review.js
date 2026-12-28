@@ -31,13 +31,17 @@ router.post("/", validateReview, wrapAsync(async (req, res) => {
     await newReview.save();
     await listing.save();
 
+    req.flash("success", "Review added Successfully!");
     res.redirect(`/listings/${listing._id}`);
 }));
 //review route to delete a review from a listing
 router.delete("/:reviewId", wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
+
     await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
     await Review.findByIdAndDelete(reviewId);
+
+    req.flash("success", "Review deleted Successfully!");
     res.redirect(`/listings/${id}`);
 }));
 module.exports = router;

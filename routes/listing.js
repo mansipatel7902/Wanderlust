@@ -30,9 +30,9 @@ router.get("/:id", wrapAsync(async (req,res) =>{
     const {id}=req.params;
     const listing = await Listing.findById(id).populate("reviews");
     if (!listing) {
-        throw new ExpressError(404, "Listing Not Found");
+        req.flash("error", "Listing Not Found");
+        return res.redirect("/listings");
     }
-
     res.render("listings/show.ejs",{listing});
 }));
 
@@ -47,8 +47,9 @@ router.post("/",validateListing,wrapAsync(async (req, res) => {
 router.get("/:id/edit",wrapAsync(async (req,res) =>{
     const {id}=req.params;
     const listing = await Listing.findById(id);
-     if (!listing) {
-        throw new ExpressError(404, "Listing Not Found");
+    if (!listing) {
+        req.flash("error", "Listing Not Found");
+        return res.redirect("/listings");
     }
     res.render("listings/edit.ejs",{listing});
 }))
@@ -57,7 +58,8 @@ router.put("/:id",validateListing,wrapAsync(async (req,res) =>{
     let {id}=req.params;
     const updatedListing = await Listing.findByIdAndUpdate(id,req.body.listing,{ runValidators: true });
     if (!updatedListing) {
-        throw new ExpressError(404, "Listing Not Found");
+        req.flash("error", "Listing Not Found");
+        return res.redirect("/listings");
     }
     req.flash("success", "Listing Updated Successfully!");
     res.redirect(`/listings/${id}`);
@@ -68,10 +70,11 @@ router.delete("/:id", wrapAsync(async (req, res) => {
     let {id} =req.params;
     let deletedlisting = await Listing.findByIdAndDelete(id);
     if (!deletedlisting) {
-        throw new ExpressError(404, "Listing Not Found");
+        req.flash("error", "Listing Not Found");
+        res.redirect("/listings");
     }
     req.flash("success", "Listing Deleted Successfully!");
-    res.redirect("/listings");
+    return res.redirect("/listings");
 }));
 
 module.exports = router;
