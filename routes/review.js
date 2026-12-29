@@ -10,7 +10,7 @@ const { isLoggedIn, validateReview } = require("../middleware.js");
 
 //reviews
 //review route to add a review to a listing post route
-router.post("/", isLoggedIn, validateReview, wrapAsync(async (req, res) => {
+router.post("/",isLoggedIn, validateReview, wrapAsync(async (req, res) => {
     let listing = await Listing.findById(req.params.id);
 
      if (!listing) {
