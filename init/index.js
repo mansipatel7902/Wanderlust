@@ -8,18 +8,20 @@ const MONGODB_URL = process.env.MONGODB_URL;
 async function main() {
     await mongoose.connect(MONGODB_URL);
     console.log("Connected to MongoDB");
-
-    const initDB = async () => {
-    await Listing.deleteMany({});
-    await Listing.insertMany(initdata);
-    console.log("Database initialized with data");
-    }
-    initDB();
 }
+const initDB = async () => {
+    await Listing.deleteMany({});
+    
+    initdata.data= initdata.data.map(obj => ({
+        ...obj,
+        owner: "6b33ce407683ea30844f7dde" 
+    }));
+    await Listing.insertMany(initdata.data);
+    console.log("Database initialized with data");
+}
+initDB();
 
- 
-main().then(() =>{
-    console.log("Connected to MongoDB");
-}).catch((err) =>{
+
+main().catch((err) =>{
     console.error(err);
 });

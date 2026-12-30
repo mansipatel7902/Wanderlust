@@ -17,7 +17,7 @@ router.get("/new", isLoggedIn,wrapAsync(async(req,res) =>{
 //show route to show a single listing
 router.get("/:id", wrapAsync(async (req,res) =>{
     const {id}=req.params;
-    const listing = await Listing.findById(id).populate("reviews");
+    const listing = await Listing.findById(id).populate("reviews").populate("owner");
     if (!listing) {
         req.flash("error", "Listing Not Found");
         return res.redirect("/listings");
@@ -27,7 +27,11 @@ router.get("/:id", wrapAsync(async (req,res) =>{
 
 // POST route to create a new listing
 router.post("/", isLoggedIn, validateListing, wrapAsync(async (req, res) => {
-        await new Listing(req.body.listing).save();
+        let newListing=new Listing(req.body.listing);
+
+        newListing.owner = req.user._id;
+        
+        await newListing.save();
 
         req.flash("success", "New Listing Created Successfully!");
         res.redirect("/listings");

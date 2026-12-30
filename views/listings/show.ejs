@@ -9,11 +9,13 @@
                 <div class="card-body">
                     <h4>Title: <%= listing.title %></h4>
                     <div class="card-text">
+                        <I>Owned by: <%= listing.owner.username %></I>
                         <p>Description: <%= listing.description %> </p>
                         <p>Price: &#8377; <%= listing.price.toLocaleString("en-IN") %> / night</p>
                         <p>Location: <%= listing.location %> </p>
-                        <p>Country: <%= listing.country %> </p></div>
+                        <p>Country: <%= listing.country %> </p>
                     </div>
+                </div>
             </div>
             <div class="btns mt-4">
                 <a href="/listings/<%=listing._id %>/edit" class="btn btn-success col-1 offset-2">Edit</a>
