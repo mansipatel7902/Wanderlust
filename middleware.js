@@ -1,6 +1,7 @@
 const ExpressError = require("./utils/ExpressError.js");
 const listingschema = require("./schema.js");
 const reviewschema = require("./schema.js").reviewschema;
+const Listing = require("./models/listing.js");
 
 // Listing validation middleware
 module.exports.validateListing = (req, res, next) => {
@@ -42,3 +43,13 @@ module.exports.saveRedirectUrl = (req,res,next) => {
     }
     next();
 };
+// Authorization middleware to check you are allowed to edit or delete the listing
+module.exports.isOwner = async (req,res,next) => {
+    let {id} = req.params;
+    const listing = await Listing.findById(id);
+    if(!listing.owner.equals(res.locals.currentUser._id)){
+        req.flash("error","You do not have permission to do that!");
+        return res.redirect(`/listings/${id}`);
+    }
+    next();
+}
