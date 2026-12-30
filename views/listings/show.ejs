@@ -17,12 +17,14 @@
                     </div>
                 </div>
             </div>
+            <% if(currentUser && currentUser._id.equals(listing.owner._id)) { %>
             <div class="btns mt-4">
                 <a href="/listings/<%=listing._id %>/edit" class="btn btn-success col-1 offset-2">Edit</a>
                 <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
                     <button class="btn btn-danger offset-3" >Delete</button>
                 </form>
             </div>
+            <% } %>
             <hr/>
             <h4>Leave a Review</h4>
             <form action="/listings/<%= listing._id %>/reviews" method="POST" class="needs-validation" novalidate>
