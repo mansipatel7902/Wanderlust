@@ -2,7 +2,7 @@ const ExpressError = require("./utils/ExpressError.js");
 const listingschema = require("./schema.js");
 const reviewschema = require("./schema.js").reviewschema;
 const Listing = require("./models/listing.js");
-
+const Review = require("./models/review.js");
 // Listing validation middleware
 module.exports.validateListing = (req, res, next) => {
     let { error } = listingschema.validate(req.body);
@@ -43,7 +43,7 @@ module.exports.saveRedirectUrl = (req,res,next) => {
     }
     next();
 };
-// Authorization middleware to check you are allowed to edit or delete the listing
+// Authorization middleware to check you are allowed to edit or delete the listing or not
 module.exports.isOwner = async (req,res,next) => {
     let {id} = req.params;
     const listing = await Listing.findById(id);
@@ -53,3 +53,13 @@ module.exports.isOwner = async (req,res,next) => {
     }
     next();
 }
+// Authorization middleware to check you are allowed to  delete the review or not
+module.exports.isReviewAuthor = async (req,res,next) => {
+    let {id, reviewId} = req.params;
+    const review = await Review.findById(reviewId);
+    if(!review.author.equals(res.locals.currentUser._id)){
+        req.flash("error","You do not have permission to delete that review!");
+        return res.redirect(`/listings/${id}`);
+    }
+    next();
+}   
