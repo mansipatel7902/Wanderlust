@@ -7,14 +7,16 @@ const { saveRedirectUrl } = require("../middleware.js");
 const Usercontrollers = require("../controllers/user.js");
 
 //signup routes
-router.get("/signup", Usercontrollers.rendersignupForm);
-router.post("/signup", wrapAsync(Usercontrollers.signup));
+router.route("/signup")
+    .get(Usercontrollers.rendersignupForm)
+    .post(wrapAsync(Usercontrollers.signup));
 
 //login routes
-router.get("/login", Usercontrollers.renderloginForm);
-router.post("/login",saveRedirectUrl,passport.authenticate("local", {failureRedirect: '/login', failureFlash: true}),wrapAsync(Usercontrollers.login));
+router.route("/login")
+    .get(Usercontrollers.renderloginForm)
+    .post(saveRedirectUrl, passport.authenticate("local", {failureRedirect: '/login', failureFlash: true}), wrapAsync(Usercontrollers.login));
 
 //logout route
-router.get("/logout",Usercontrollers.logout);
+router.get("/logout", Usercontrollers.logout);
 
 module.exports = router;
