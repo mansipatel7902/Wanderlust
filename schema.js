@@ -6,16 +6,14 @@ const listingschema = Joi.object({
     location: Joi.string().required(),
     country: Joi.string().required(),
     price: Joi.number().required().min(0),
-    image: Joi.object({
-        url: Joi.string().allow("", null)
-    })    
     }).required()
 });
-module.exports = listingschema;
 
-module.exports.reviewschema = Joi.object({
+const reviewschema = Joi.object({
     review: Joi.object({
         rating: Joi.number().required().min(1).max(5),
         comment: Joi.string().required()
     }).required()
 })
+
+module.exports = {listingschema,reviewschema};

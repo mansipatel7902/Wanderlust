@@ -24,14 +24,8 @@ const listingSchema = new Schema({
         required: true  
     },
     image: {
-        filename: {
-            type: String,
-        },
-        url:{
-        type: String,
-        default: "https://tse2.mm.bing.net/th/id/OIP.Kug03Hkb54NM-7rqhBg50AAAAA?r=0&w=450&h=384&rs=1&pid=ImgDetMain&o=7&rm=3",
-        set: (v) => v ===""?"https://tse2.mm.bing.net/th/id/OIP.Kug03Hkb54NM-7rqhBg50AAAAA?r=0&w=450&h=384&rs=1&pid=ImgDetMain&o=7&rm=3":v,
-        }
+       url: String,
+       filename: String,
     },
     reviews: [
         {

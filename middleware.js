@@ -1,6 +1,5 @@
 const ExpressError = require("./utils/ExpressError.js");
-const listingschema = require("./schema.js");
-const reviewschema = require("./schema.js").reviewschema;
+const { listingschema, reviewschema } = require("./schema.js");
 const Listing = require("./models/listing.js");
 const Review = require("./models/review.js");
 // Listing validation middleware

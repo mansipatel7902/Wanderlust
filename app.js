@@ -1,4 +1,6 @@
-require('dotenv').config()
+if (process.env.NODE_ENV !== "production") {
+    require("dotenv").config();
+}
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
 const flash = require("connect-flash");
@@ -64,6 +66,7 @@ app.all("/{*splat}", (req, res, next) => {
 
 // Custom Error Handling Middleware
 app.use((err, req, res, next) => {
+    console.log("ERROR CAUGHT:", err);
     let{statusCode=500, message="Something went wrong!"} = err;
     res.status(statusCode).render("error.ejs", { err });
 });
